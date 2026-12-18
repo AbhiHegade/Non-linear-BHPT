@@ -1,0 +1,1813 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     60860,       1805]
+NotebookOptionsPosition[     55848,       1720]
+NotebookOutlinePosition[     56238,       1736]
+CellTagsIndexPosition[     56195,       1733]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Abstract 2+2 background geometry", "Title",ExpressionUUID->"4d2a71b3-1236-41cb-93de-b9707405a1c6"],
+
+Cell[CellGroupData[{
+
+Cell["Initial Stuff", "Section",
+ CellChangeTimes->{{4.006502477390637*^9, 
+  4.006502481089304*^9}},ExpressionUUID->"17c9bc70-befd-4a33-8395-\
+7a77123de34f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<xAct`xTensor`\>\"", "]"}], ";"}]], "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"139c8400-a4d0-4d03-9646-9067c15ef4f9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413548345*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"46fa24d7-de8b-4d7b-beb7-c56a45372700"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xPerm`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"1.2.4\"\>", "\[InvisibleSpace]", "\<\", \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2025", ",", "12", ",", "29"}], "}"}]}],
+  SequenceForm["Package xAct`xPerm`  version ", "1.2.4", ", ", {2025, 12, 29}],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413548883*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"ffea8323-739f-4b11-b132-3e0b17e3382f"],
+
+Cell[BoxData["\<\"CopyRight (C) 2003-2026, Jose M. Martin-Garcia, under the \
+General Public License.\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413549314*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"52975871-3d3e-433e-b7a1-5490eb3c2da4"],
+
+Cell[BoxData["\<\"Connecting to external mac executable...\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413581086*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"c0c016bd-c258-4b5a-b57f-62f4e67007bb"],
+
+Cell[BoxData["\<\"Connection established.\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413640225*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"e6716ee7-7b67-40de-ba8a-1ce5b2303784"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413640668*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"d30dc5f4-0bbc-457b-ba7c-094862d432fa"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xTensor` version \"\>", 
+   "\[InvisibleSpace]", "\<\"1.3.0\"\>", "\[InvisibleSpace]", "\<\", \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2025", ",", "12", ",", "29"}], "}"}]}],
+  SequenceForm[
+  "Package xAct`xTensor` version ", "1.3.0", ", ", {2025, 12, 29}],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413640983*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"0c18ac9e-32cd-476e-b0cd-c89df53ad485"],
+
+Cell[BoxData["\<\"CopyRight (C) 2002-2026, Jose M. Martin-Garcia, under the \
+General Public License.\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413641275*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"57c783ab-0f45-4516-94b1-daa4a267e19c"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413652607*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"91015b82-649d-4f36-8853-6583fbd18b58"],
+
+Cell[BoxData["\<\"These packages come with ABSOLUTELY NO WARRANTY; for \
+details type Disclaimer[]. This is free software, and you are welcome to \
+redistribute it under certain conditions. See the General Public License for \
+details.\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.006506413652972*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"bfc9cbd6-a5ec-42d7-9cab-a54b3d89a5c5"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.0065021821910973`*^9, 4.006502425515777*^9, 
+  4.006502485168376*^9, 4.0065064136533747`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"fd7d8606-912c-49da-b3c1-424a20a018d1"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"$PrePrint", "=", "ScreenDollarIndices"}], ";"}]], "Input",
+ CellLabel->"In[2]:=",ExpressionUUID->"9c29270b-6c0a-4a7a-9b84-09218655b0cf"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"$DefInfoQ", "=", "False"}], ";"}]], "Input",
+ CellChangeTimes->{{3.955385332211274*^9, 3.955385334428927*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"01bf6a80-7b71-4bb8-986f-0240aae2f702"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Manifolds and factor metrics", "Section",ExpressionUUID->"60ed9573-3b79-4bde-91f9-394389447289"],
+
+Cell["\<\
+Lowercase Latin indices belong to the Lorentzian orbit space, doubled \
+uppercase indices belong to the sphere, and Greek-named indices belong to \
+their product.\
+\>", "Text",ExpressionUUID->"1741fe9c-b986-4d18-981a-4ff1fdfe6cab"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefManifold", "[", 
+   RowBox[{"M2", ",", "2", ",", 
+    RowBox[{"{", 
+     RowBox[{"a", ",", "b", ",", "c", ",", "d", ",", "e", ",", "f"}], "}"}]}],
+    "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.00650189066947*^9, 4.006501897922892*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"eb7df344-4145-4892-b7ef-c73d253fd4b5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefManifold", "[", 
+   RowBox[{"S2", ",", "2", ",", 
+    RowBox[{"{", 
+     RowBox[{"AA", ",", "BB", ",", "CC", ",", "DD", ",", "EE", ",", "FF"}], 
+     "}"}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{4.006501905825931*^9},
+ CellLabel->"In[5]:=",ExpressionUUID->"78a78365-bb12-48ca-be35-4c1cd15525f5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefManifold", "[", 
+   RowBox[{"M4", ",", 
+    RowBox[{"{", 
+     RowBox[{"M2", ",", "S2"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+     "\[Mu]", ",", "\[Nu]", ",", "\[Rho]", ",", "\[Sigma]", ",", "\[Lambda]", 
+      ",", "\[Eta]", ",", "\[Gamma]", ",", "\[Alpha]", ",", "\[Beta]"}], 
+     "}"}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.006501912054336*^9, 4.0065019477682962`*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"be005fdb-5afa-4e37-84b7-7e044451ef64"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefMetric", "[", 
+   RowBox[{
+    RowBox[{"-", "1"}], ",", 
+    RowBox[{"g2", "[", 
+     RowBox[{
+      RowBox[{"-", "a"}], ",", 
+      RowBox[{"-", "b"}]}], "]"}], ",", "D2", ",", 
+    RowBox[{"{", 
+     RowBox[{"\"\<|\>\"", ",", "\"\<D\>\""}], "}"}], ",", 
+    RowBox[{"PrintAs", "->", "\"\<g\>\""}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.0065019574875298`*^9, 4.0065019631304913`*^9}, {
+  4.0065024402214117`*^9, 4.0065024488550053`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"03d83d6a-987f-4d8b-aadd-74113ea8379e"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefMetric", "[", 
+   RowBox[{"1", ",", 
+    RowBox[{"gS2", "[", 
+     RowBox[{
+      RowBox[{"-", "AA"}], ",", 
+      RowBox[{"-", "BB"}]}], "]"}], ",", "DSphere", ",", 
+    RowBox[{"{", 
+     RowBox[{"\"\<:\>\"", ",", "\"\<D\>\""}], "}"}], ",", 
+    RowBox[{"PrintAs", "->", "\"\<\[CapitalOmega]\>\""}]}], "]"}], 
+  ";"}]], "Input",
+ CellChangeTimes->{{4.0065019864784193`*^9, 4.006501987961104*^9}, {
+  4.006502454997834*^9, 4.006502464352839*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"0127f284-e83f-4595-95e7-2de64846b26e"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefTensor", "[", 
+   RowBox[{
+    RowBox[{"rArea", "[", "]"}], ",", "M2", ",", 
+    RowBox[{"PrintAs", "->", "\"\<r\>\""}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{
+  4.006502006919009*^9, {4.0065024670081472`*^9, 4.006502471814022*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"a49ee8b6-ca54-4d35-be06-bc628ac2acd4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Warped background metric", "Section",ExpressionUUID->"fcf69eac-e9a3-4e0e-bb92-658a3d08fe4b"],
+
+Cell["\<\
+DefProductMetric squares the warp factors. Passing 1 and rArea[] gives the \
+orbit-space block gOrbit and the sphere block rArea[]^2 qSphere.\
+\>", "Text",ExpressionUUID->"e31e88eb-0081-4ec0-a794-50c435aff277"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefProductMetric", "[", 
+   RowBox[{
+    RowBox[{"gBar", "[", 
+     RowBox[{
+      RowBox[{"-", "\[Mu]"}], ",", 
+      RowBox[{"-", "\[Nu]"}]}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"TangentM2", ",", "1"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"TangentS2", ",", 
+        RowBox[{"rArea", "[", "]"}]}], "}"}]}], "}"}], ",", "DBar", ",", 
+    RowBox[{"{", 
+     RowBox[{"\"\<;\>\"", 
+      ",", "\"\<\!\(\*OverscriptBox[\(D\), \(_\)]\)\>\""}], "}"}], ",", 
+    RowBox[{
+    "PrintAs", "->", "\"\<\!\(\*OverscriptBox[\(g\), \(_\)]\)\>\""}]}], "]"}],
+   ";"}]], "Input",
+ CellChangeTimes->{{4.006502037566823*^9, 4.006502062298657*^9}, {
+  4.006502213639439*^9, 4.006502221387684*^9}, {4.00650639335192*^9, 
+  4.006506403553578*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"ab60a286-b965-469e-8754-6b6e97e31fa0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"backgroundBlocks", "=", 
+  RowBox[{"ExpandProductMetric", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"gBar", "[", 
+       RowBox[{
+        RowBox[{"-", "a"}], ",", 
+        RowBox[{"-", "b"}]}], "]"}], ",", 
+      RowBox[{"gBar", "[", 
+       RowBox[{
+        RowBox[{"-", "a"}], ",", 
+        RowBox[{"-", "AA"}]}], "]"}], ",", 
+      RowBox[{"gBar", "[", 
+       RowBox[{
+        RowBox[{"-", "AA"}], ",", 
+        RowBox[{"-", "BB"}]}], "]"}]}], "}"}], ",", "gBar"}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[11]:=",ExpressionUUID->"ad474915-5f62-4021-8b75-c9e73c06a01f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   InterpretationBox[
+    StyleBox[GridBox[{
+       {"g", 
+        StyleBox[GridBox[{
+           {" ", " "},
+           {"a", "b"}
+          },
+          GridBoxSpacings->{"Columns" -> {
+              Offset[0.], {
+               Offset[0.034999999999999996`]}, 
+              Offset[0.]}, "Rows" -> {{
+               Offset[0.]}}}],
+         FontSize->Rational[39, 4]]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.034999999999999996`]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}],
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`g2[-$CellContext`a, -$CellContext`b],
+    Editable->False], ",", "0", ",", 
+   RowBox[{
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"\[CapitalOmega]", 
+         StyleBox[GridBox[{
+            {" ", " "},
+            {"AA", "BB"}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`gS2[-$CellContext`AA, -$CellContext`BB],
+     Editable->False], " ", 
+    SuperscriptBox[
+     InterpretationBox[
+      StyleBox["r",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`rArea[],
+      Editable->False], "2"]}]}], "}"}]], "Output",
+ CellChangeTimes->{4.00647173042955*^9, 4.006502230261097*^9, 
+  4.006502490946958*^9, 4.00650641912753*^9},
+ CellLabel->"Out[11]=",ExpressionUUID->"833c9156-c404-4589-ad90-36b58111fd85"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Unit-sphere curvature", "Section",ExpressionUUID->"62757b7d-96b5-4233-b587-dd313e01dfbe"],
+
+Cell["\<\
+Keep the unit-sphere normalization in local rules. Apply these after \
+decomposing the background curvature into curvature tensors of the two \
+factors.\
+\>", "Text",ExpressionUUID->"b294ca9c-e994-42a5-bd99-0beea5fa70b0"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"unitSphereRules", "=", 
+   RowBox[{"Join", "[", 
+    RowBox[{
+     RowBox[{"MakeRule", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"RicciDSphere", "[", 
+         RowBox[{
+          RowBox[{"-", "AA"}], ",", 
+          RowBox[{"-", "BB"}]}], "]"}], ",", 
+        RowBox[{"gS2", "[", 
+         RowBox[{
+          RowBox[{"-", "AA"}], ",", 
+          RowBox[{"-", "BB"}]}], "]"}]}], "}"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"RicciScalarDSphere", "[", "]"}], "\[Rule]", "2"}], "}"}]}], 
+    "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{4.0065022556669073`*^9, 4.0065022583906384`*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"c9b8a169-ea6a-4141-9024-04815edd5acb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"backgroundRicciScalar", "=", 
+  RowBox[{
+   RowBox[{"ToCanonical", "[", 
+    RowBox[{
+     RowBox[{"ExpandProductMetric", "[", 
+      RowBox[{
+       RowBox[{"RicciScalarDBar", "[", "]"}], ",", "gBar"}], "]"}], "/.", 
+     "unitSphereRules"}], "]"}], "//", "ContractMetric"}]}]], "Input",
+ CellChangeTimes->{{4.006502550574314*^9, 4.006502554133478*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"986d039e-6186-4d26-b6ff-41814c5cfb70"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["2", 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]], "+", 
+  InterpretationBox[
+   StyleBox[
+    RowBox[{"R", "[", "D", "]"}],
+    ShowAutoStyles->False,
+    AutoSpacing->False],
+   $CellContext`RicciScalarD2[],
+   Editable->False], "-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "a"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[-$CellContext`a][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "a"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`a][
+       $CellContext`rArea[]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]], "-", 
+  FractionBox[
+   RowBox[{"4", " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"g", 
+         StyleBox[GridBox[{
+            {"a", "b"},
+            {" ", " "}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`g2[$CellContext`a, $CellContext`b],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "b"], 
+        SubscriptBox["D", "a"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[-$CellContext`b][
+       $CellContext`D2[-$CellContext`a][
+        $CellContext`rArea[]]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]]}]], "Output",
+ CellChangeTimes->{4.006471730446322*^9, 4.0065024132653027`*^9, 
+  4.006502495064295*^9, 4.006502554397848*^9, 4.0065064209223003`*^9},
+ CellLabel->"Out[13]=",ExpressionUUID->"656ef1b5-eefb-416b-be65-54af40afabcc"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Inverse Metric Perturbation Variables", "Section",
+ CellChangeTimes->{{4.006502592443345*^9, 
+  4.006502602385543*^9}},ExpressionUUID->"f833426e-09cb-401a-86d1-\
+225c16e00beb"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefTensor", "[", 
+   RowBox[{
+    RowBox[{"hPert", "[", 
+     RowBox[{"\[Mu]", ",", "\[Nu]"}], "]"}], ",", "M4", ",", 
+    RowBox[{"Symmetric", "[", 
+     RowBox[{"{", 
+      RowBox[{"\[Mu]", ",", "\[Nu]"}], "}"}], "]"}], ",", 
+    RowBox[{"PrintAs", "->", "\"\<h\>\""}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.006502939375629*^9, 4.0065029473910227`*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"fdbeab87-b07b-462e-8659-2d9c213e0000"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefTensor", "[", 
+   RowBox[{
+    RowBox[{"hMM", "[", 
+     RowBox[{"a", ",", "b"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"M2", ",", "S2"}], "}"}], ",", 
+    RowBox[{"Symmetric", "[", 
+     RowBox[{"{", 
+      RowBox[{"a", ",", "b"}], "}"}], "]"}], ",", 
+    RowBox[{"PrintAs", "->", "\"\<h\>\""}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.00650295350823*^9, 4.006502954031972*^9}, {
+  4.006502994324531*^9, 4.006503015150487*^9}},
+ CellLabel->"In[15]:=",ExpressionUUID->"d32bd28e-1ad6-4607-b79c-1ac8ef3debd4"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefTensor", "[", 
+   RowBox[{
+    RowBox[{"hMS", "[", 
+     RowBox[{"a", ",", "AA"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"M2", ",", "S2"}], "}"}], ",", 
+    RowBox[{"PrintAs", "->", "\"\<h\>\""}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.006502988956126*^9, 4.006503018506353*^9}},
+ CellLabel->"In[16]:=",ExpressionUUID->"cd8b71c7-5a52-4e4e-a729-81f77b39f3ce"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DefTensor", "[", 
+   RowBox[{
+    RowBox[{"hSS", "[", 
+     RowBox[{"AA", ",", "BB"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"M2", ",", "S2"}], "}"}], ",", 
+    RowBox[{"Symmetric", "[", 
+     RowBox[{"{", 
+      RowBox[{"AA", ",", "BB"}], "}"}], "]"}], ",", 
+    RowBox[{"PrintAs", "->", "\"\<h\>\""}]}], "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.006503004771315*^9, 4.00650302446732*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"e058e411-2934-4639-a1a6-6e4306e7d437"],
+
+Cell["\<\
+Apply hBlockRules to upper-index perturbation factors after splitting their \
+spacetime indices into orbit-space and sphere indices. Raise or lower other \
+slots with the reference metric before using these upper-index rules.\
+\>", "Text",ExpressionUUID->"5ea94b57-4bd1-454a-9a93-e7e26a033890"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"hBlockRules", "=", 
+   RowBox[{"Join", "[", 
+    RowBox[{
+     RowBox[{"MakeRule", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"hPert", "[", 
+          RowBox[{"a", ",", "b"}], "]"}], ",", 
+         RowBox[{"hMM", "[", 
+          RowBox[{"a", ",", "b"}], "]"}]}], "}"}], ",", 
+       RowBox[{"MetricOn", "->", "None"}], ",", 
+       RowBox[{"UseSymmetries", "->", "False"}]}], "]"}], ",", 
+     RowBox[{"MakeRule", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"hPert", "[", 
+          RowBox[{"a", ",", "AA"}], "]"}], ",", 
+         RowBox[{"hMS", "[", 
+          RowBox[{"a", ",", "AA"}], "]"}]}], "}"}], ",", 
+       RowBox[{"MetricOn", "->", "None"}], ",", 
+       RowBox[{"UseSymmetries", "->", "False"}]}], "]"}], ",", 
+     RowBox[{"MakeRule", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"hPert", "[", 
+          RowBox[{"AA", ",", "a"}], "]"}], ",", 
+         RowBox[{"hMS", "[", 
+          RowBox[{"a", ",", "AA"}], "]"}]}], "}"}], ",", 
+       RowBox[{"MetricOn", "->", "None"}], ",", 
+       RowBox[{"UseSymmetries", "->", "False"}]}], "]"}], ",", 
+     RowBox[{"MakeRule", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"hPert", "[", 
+          RowBox[{"AA", ",", "BB"}], "]"}], ",", 
+         RowBox[{"hSS", "[", 
+          RowBox[{"AA", ",", "BB"}], "]"}]}], "}"}], ",", 
+       RowBox[{"MetricOn", "->", "None"}], ",", 
+       RowBox[{"UseSymmetries", "->", "False"}]}], "]"}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellChangeTimes->{{4.0065030451353493`*^9, 4.006503088148817*^9}, {
+  4.006506201221991*^9, 4.0065062107110558`*^9}},
+ CellLabel->"In[18]:=",ExpressionUUID->"79ebde6a-7dc3-4485-a88a-ad00546dbcb7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Linear Operator Split", "Section",
+ CellChangeTimes->{{4.006506287619027*^9, 
+  4.006506291034042*^9}},ExpressionUUID->"7215d252-e7bc-40ac-8e1f-\
+47eb48b3beec"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"lapMixOrbit", "=", 
+    RowBox[{
+     RowBox[{"gBar", "[", 
+      RowBox[{"c", ",", "d"}], "]"}], "*", 
+     RowBox[{
+      RowBox[{"DBar", "[", 
+       RowBox[{"-", "c"}], "]"}], "[", 
+      RowBox[{
+       RowBox[{"DBar", "[", 
+        RowBox[{"-", "d"}], "]"}], "[", 
+       RowBox[{"hPert", "[", 
+        RowBox[{"a", ",", "AA"}], "]"}], "]"}], "]"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"lapMixSphere", "=", 
+    RowBox[{
+     RowBox[{"gBar", "[", 
+      RowBox[{"BB", ",", "CC"}], "]"}], "*", 
+     RowBox[{
+      RowBox[{"DBar", "[", 
+       RowBox[{"-", "BB"}], "]"}], "[", 
+      RowBox[{
+       RowBox[{"DBar", "[", 
+        RowBox[{"-", "CC"}], "]"}], "[", 
+       RowBox[{"hPert", "[", 
+        RowBox[{"a", ",", "AA"}], "]"}], "]"}], "]"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{"lapMix", "=", 
+  RowBox[{"ToCanonical", "[", 
+   RowBox[{
+    RowBox[{"splitTerm", "[", "lapMixOrbit", "]"}], "+", 
+    RowBox[{"splitTerm", "[", "lapMixSphere", "]"}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{4.006507204946913*^9, 4.00650720949269*^9}},
+ CellLabel->"In[68]:=",ExpressionUUID->"1f724058-98c5-4ad8-ba4b-a01c60ef58bc"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", 
+   FractionBox[
+    RowBox[{"4", " ", 
+     InterpretationBox[
+      StyleBox[GridBox[{
+         {"h", 
+          StyleBox[GridBox[{
+             {"c", "AA"},
+             {" ", " "}
+            },
+            GridBoxSpacings->{"Columns" -> {
+                Offset[0.], {
+                 Offset[0.034999999999999996`]}, 
+                Offset[0.]}, "Rows" -> {{
+                 Offset[0.]}}}],
+           FontSize->Rational[39, 4]]}
+        },
+        GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.27999999999999997`], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.27999999999999997`]}, "Rows" -> {
+            Offset[0.2], {
+             Offset[0.4]}, 
+            Offset[0.2]}}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`hMS[$CellContext`c, $CellContext`AA],
+      Editable->False], " ", 
+     RowBox[{"(", 
+      InterpretationBox[
+       StyleBox[
+        RowBox[{
+         SuperscriptBox["D", "a"], "r"}],
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`D2[$CellContext`a][
+        $CellContext`rArea[]],
+       Editable->False], ")"}], " ", 
+     RowBox[{"(", 
+      InterpretationBox[
+       StyleBox[
+        RowBox[{
+         SubscriptBox["D", "c"], "r"}],
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`D2[-$CellContext`c][
+        $CellContext`rArea[]],
+       Editable->False], ")"}]}], 
+    SuperscriptBox[
+     InterpretationBox[
+      StyleBox["r",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`rArea[],
+      Editable->False], "2"]]}], "+", 
+  FractionBox[
+   RowBox[{
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"g", 
+         StyleBox[GridBox[{
+            {"c", "d"},
+            {" ", " "}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`g2[$CellContext`c, $CellContext`d],
+     Editable->False], " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"h", 
+         StyleBox[GridBox[{
+            {"a", "AA"},
+            {" ", " "}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`hMS[$CellContext`a, $CellContext`AA],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "d"], 
+        SubscriptBox["D", "c"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[-$CellContext`d][
+       $CellContext`D2[-$CellContext`c][
+        $CellContext`rArea[]]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]], "+", 
+  FractionBox[
+   RowBox[{"4", " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"g", 
+         StyleBox[GridBox[{
+            {" ", " "},
+            {"c", "d"}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`g2[-$CellContext`c, -$CellContext`d],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "c"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"a", "AA"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`c][
+       $CellContext`hMS[$CellContext`a, $CellContext`AA]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "d"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`d][
+       $CellContext`rArea[]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]], "+", 
+  FractionBox[
+   RowBox[{
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"g", 
+         StyleBox[GridBox[{
+            {" ", " "},
+            {"c", "d"}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`g2[-$CellContext`c, -$CellContext`d],
+     Editable->False], " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"h", 
+         StyleBox[GridBox[{
+            {"a", "AA"},
+            {" ", " "}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`hMS[$CellContext`a, $CellContext`AA],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "c"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`c][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "d"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`d][
+       $CellContext`rArea[]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]], "+", 
+  RowBox[{
+   InterpretationBox[
+    StyleBox[GridBox[{
+       {"g", 
+        StyleBox[GridBox[{
+           {" ", " "},
+           {"c", "d"}
+          },
+          GridBoxSpacings->{"Columns" -> {
+              Offset[0.], {
+               Offset[0.034999999999999996`]}, 
+              Offset[0.]}, "Rows" -> {{
+               Offset[0.]}}}],
+         FontSize->Rational[39, 4]]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.034999999999999996`]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}],
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`g2[-$CellContext`c, -$CellContext`d],
+    Editable->False], " ", 
+   RowBox[{"(", 
+    InterpretationBox[
+     StyleBox[
+      RowBox[{
+       SuperscriptBox["D", "d"], 
+       SuperscriptBox["D", "c"], GridBox[{
+         {"h", 
+          StyleBox[GridBox[{
+             {"a", "AA"},
+             {" ", " "}
+            },
+            GridBoxSpacings->{"Columns" -> {
+                Offset[0.], {
+                 Offset[0.034999999999999996`]}, 
+                Offset[0.]}, "Rows" -> {{
+                 Offset[0.]}}}],
+           FontSize->Rational[39, 4]]}
+        },
+        GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.27999999999999997`], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.27999999999999997`]}, "Rows" -> {
+            Offset[0.2], {
+             Offset[0.4]}, 
+            Offset[0.2]}}]}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`D2[$CellContext`d][
+      $CellContext`D2[$CellContext`c][
+       $CellContext`hMS[$CellContext`a, $CellContext`AA]]],
+     Editable->False], ")"}]}], "+", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"\[CapitalOmega]", 
+         StyleBox[GridBox[{
+            {"AA", "BB"},
+            {" ", " "}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`gS2[$CellContext`AA, $CellContext`BB],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "c"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`c][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "BB"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"a", " "},
+              {" ", "c"}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`DSphere[-$CellContext`BB][
+       $CellContext`hMM[$CellContext`a, -$CellContext`c]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "3"]], "-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "a"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`a][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "BB"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"AA", "BB"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`DSphere[-$CellContext`BB][
+       $CellContext`hSS[$CellContext`AA, $CellContext`BB]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]], "+", 
+  FractionBox[
+   RowBox[{
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"\[CapitalOmega]", 
+         StyleBox[GridBox[{
+            {" ", " "},
+            {"BB", "CC"}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`gS2[-$CellContext`BB, -$CellContext`CC],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "CC"], 
+        SuperscriptBox["D", "BB"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"a", "AA"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`DSphere[$CellContext`CC][
+       $CellContext`DSphere[$CellContext`BB][
+        $CellContext`hMS[$CellContext`a, $CellContext`AA]]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]]}]], "Output",
+ CellChangeTimes->{4.006507209885984*^9, 4.006507312586524*^9},
+ CellLabel->"Out[70]=",ExpressionUUID->"56025571-b655-45b1-8058-a7f004112927"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"lapMixOrbit", "=", 
+    RowBox[{
+     RowBox[{"gBar", "[", 
+      RowBox[{"c", ",", "d"}], "]"}], "*", 
+     RowBox[{
+      RowBox[{"DBar", "[", 
+       RowBox[{"-", "c"}], "]"}], "[", 
+      RowBox[{
+       RowBox[{"DBar", "[", 
+        RowBox[{"-", "d"}], "]"}], "[", 
+       RowBox[{"hPert", "[", 
+        RowBox[{"a", ",", "b"}], "]"}], "]"}], "]"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"lapMixSphere", "=", 
+    RowBox[{
+     RowBox[{"gBar", "[", 
+      RowBox[{"BB", ",", "CC"}], "]"}], "*", 
+     RowBox[{
+      RowBox[{"DBar", "[", 
+       RowBox[{"-", "BB"}], "]"}], "[", 
+      RowBox[{
+       RowBox[{"DBar", "[", 
+        RowBox[{"-", "CC"}], "]"}], "[", 
+       RowBox[{"hPert", "[", 
+        RowBox[{"a", ",", "b"}], "]"}], "]"}], "]"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{"lapMix", "=", 
+  RowBox[{"ToCanonical", "[", 
+   RowBox[{
+    RowBox[{"splitTerm", "[", "lapMixOrbit", "]"}], "+", 
+    RowBox[{"splitTerm", "[", "lapMixSphere", "]"}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{4.006507204946913*^9, 4.00650720949269*^9}, {
+  4.006509060022462*^9, 4.006509062996294*^9}},
+ CellLabel->"In[82]:=",ExpressionUUID->"582e92a0-603e-4c25-bf7f-6ecf96df0892"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"2", " ", 
+   InterpretationBox[
+    StyleBox[GridBox[{
+       {"\[CapitalOmega]", 
+        StyleBox[GridBox[{
+           {"BB", "CC"},
+           {" ", " "}
+          },
+          GridBoxSpacings->{"Columns" -> {
+              Offset[0.], {
+               Offset[0.034999999999999996`]}, 
+              Offset[0.]}, "Rows" -> {{
+               Offset[0.]}}}],
+         FontSize->Rational[39, 4]]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.034999999999999996`]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}],
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`gS2[$CellContext`BB, $CellContext`CC],
+    Editable->False], " ", 
+   InterpretationBox[
+    StyleBox[GridBox[{
+       {"h", 
+        StyleBox[GridBox[{
+           {" ", " "},
+           {"BB", "CC"}
+          },
+          GridBoxSpacings->{"Columns" -> {
+              Offset[0.], {
+               Offset[0.034999999999999996`]}, 
+              Offset[0.]}, "Rows" -> {{
+               Offset[0.]}}}],
+         FontSize->Rational[39, 4]]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.034999999999999996`]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}],
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`hSS[-$CellContext`BB, -$CellContext`CC],
+    Editable->False], " ", 
+   RowBox[{"(", 
+    InterpretationBox[
+     StyleBox[
+      RowBox[{
+       SuperscriptBox["D", "a"], "r"}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`D2[$CellContext`a][
+      $CellContext`rArea[]],
+     Editable->False], ")"}], " ", 
+   RowBox[{"(", 
+    InterpretationBox[
+     StyleBox[
+      RowBox[{
+       SuperscriptBox["D", "b"], "r"}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`D2[$CellContext`b][
+      $CellContext`rArea[]],
+     Editable->False], ")"}]}], "+", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "c"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"a", "b"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[-$CellContext`c][
+       $CellContext`hMM[$CellContext`a, $CellContext`b]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "c"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`c][
+       $CellContext`rArea[]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]], "+", 
+  RowBox[{
+   InterpretationBox[
+    StyleBox[GridBox[{
+       {"g", 
+        StyleBox[GridBox[{
+           {"c", "d"},
+           {" ", " "}
+          },
+          GridBoxSpacings->{"Columns" -> {
+              Offset[0.], {
+               Offset[0.034999999999999996`]}, 
+              Offset[0.]}, "Rows" -> {{
+               Offset[0.]}}}],
+         FontSize->Rational[39, 4]]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.034999999999999996`]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}],
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`g2[$CellContext`c, $CellContext`d],
+    Editable->False], " ", 
+   RowBox[{"(", 
+    InterpretationBox[
+     StyleBox[
+      RowBox[{
+       SubscriptBox["D", "d"], 
+       SubscriptBox["D", "c"], GridBox[{
+         {"h", 
+          StyleBox[GridBox[{
+             {"a", "b"},
+             {" ", " "}
+            },
+            GridBoxSpacings->{"Columns" -> {
+                Offset[0.], {
+                 Offset[0.034999999999999996`]}, 
+                Offset[0.]}, "Rows" -> {{
+                 Offset[0.]}}}],
+           FontSize->Rational[39, 4]]}
+        },
+        GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.27999999999999997`], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.27999999999999997`]}, "Rows" -> {
+            Offset[0.2], {
+             Offset[0.4]}, 
+            Offset[0.2]}}]}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`D2[-$CellContext`d][
+      $CellContext`D2[-$CellContext`c][
+       $CellContext`hMM[$CellContext`a, $CellContext`b]]],
+     Editable->False], ")"}]}], "-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"h", 
+         StyleBox[GridBox[{
+            {"b", " "},
+            {" ", "d"}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`hMM[$CellContext`b, -$CellContext`d],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "a"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`a][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "d"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`d][
+       $CellContext`rArea[]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]], "-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"h", 
+         StyleBox[GridBox[{
+            {"a", " "},
+            {" ", "d"}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`hMM[$CellContext`a, -$CellContext`d],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "b"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`b][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "d"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`d][
+       $CellContext`rArea[]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]], "-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "b"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`b][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "BB"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"a", "BB"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`DSphere[-$CellContext`BB][
+       $CellContext`hMS[$CellContext`a, $CellContext`BB]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]], "-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SuperscriptBox["D", "a"], "r"}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`D2[$CellContext`a][
+       $CellContext`rArea[]],
+      Editable->False], ")"}], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "BB"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"b", "BB"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`DSphere[-$CellContext`BB][
+       $CellContext`hMS[$CellContext`b, $CellContext`BB]],
+      Editable->False], ")"}]}], 
+   InterpretationBox[
+    StyleBox["r",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`rArea[],
+    Editable->False]], "+", 
+  FractionBox[
+   RowBox[{
+    InterpretationBox[
+     StyleBox[GridBox[{
+        {"\[CapitalOmega]", 
+         StyleBox[GridBox[{
+            {"BB", "CC"},
+            {" ", " "}
+           },
+           GridBoxSpacings->{"Columns" -> {
+               Offset[0.], {
+                Offset[0.034999999999999996`]}, 
+               Offset[0.]}, "Rows" -> {{
+                Offset[0.]}}}],
+          FontSize->Rational[39, 4]]}
+       },
+       GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+       GridBoxSpacings->{"Columns" -> {
+           Offset[0.27999999999999997`], {
+            Offset[0.034999999999999996`]}, 
+           Offset[0.27999999999999997`]}, "Rows" -> {
+           Offset[0.2], {
+            Offset[0.4]}, 
+           Offset[0.2]}}],
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`gS2[$CellContext`BB, $CellContext`CC],
+     Editable->False], " ", 
+    RowBox[{"(", 
+     InterpretationBox[
+      StyleBox[
+       RowBox[{
+        SubscriptBox["D", "CC"], 
+        SubscriptBox["D", "BB"], GridBox[{
+          {"h", 
+           StyleBox[GridBox[{
+              {"a", "b"},
+              {" ", " "}
+             },
+             GridBoxSpacings->{"Columns" -> {
+                 Offset[0.], {
+                  Offset[0.034999999999999996`]}, 
+                 Offset[0.]}, "Rows" -> {{
+                  Offset[0.]}}}],
+            FontSize->Rational[39, 4]]}
+         },
+         GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+         GridBoxSpacings->{"Columns" -> {
+             Offset[0.27999999999999997`], {
+              Offset[0.034999999999999996`]}, 
+             Offset[0.27999999999999997`]}, "Rows" -> {
+             Offset[0.2], {
+              Offset[0.4]}, 
+             Offset[0.2]}}]}],
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`DSphere[-$CellContext`CC][
+       $CellContext`DSphere[-$CellContext`BB][
+        $CellContext`hMM[$CellContext`a, $CellContext`b]]],
+      Editable->False], ")"}]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["r",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`rArea[],
+     Editable->False], "2"]]}]], "Output",
+ CellChangeTimes->{4.0065090659206553`*^9},
+ CellLabel->"Out[84]=",ExpressionUUID->"f8929bea-a92f-4230-9694-23b746858697"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 821},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"d2dcb3d4-cd00-485b-8490-11b8b614e2be"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 104, 0, 96, "Title",ExpressionUUID->"4d2a71b3-1236-41cb-93de-b9707405a1c6"],
+Cell[CellGroupData[{
+Cell[705, 26, 158, 3, 66, "Section",ExpressionUUID->"17c9bc70-befd-4a33-8395-7a77123de34f"],
+Cell[CellGroupData[{
+Cell[888, 33, 174, 3, 29, "Input",ExpressionUUID->"139c8400-a4d0-4d03-9646-9067c15ef4f9"],
+Cell[CellGroupData[{
+Cell[1087, 40, 313, 6, 23, "Print",ExpressionUUID->"46fa24d7-de8b-4d7b-beb7-c56a45372700"],
+Cell[1403, 48, 580, 12, 23, "Print",ExpressionUUID->"ffea8323-739f-4b11-b132-3e0b17e3382f"],
+Cell[1986, 62, 334, 6, 23, "Print",ExpressionUUID->"52975871-3d3e-433e-b7a1-5490eb3c2da4"],
+Cell[2323, 70, 291, 5, 23, "Print",ExpressionUUID->"c0c016bd-c258-4b5a-b57f-62f4e67007bb"],
+Cell[2617, 77, 274, 5, 23, "Print",ExpressionUUID->"e6716ee7-7b67-40de-ba8a-1ce5b2303784"],
+Cell[2894, 84, 313, 6, 23, "Print",ExpressionUUID->"d30dc5f4-0bbc-457b-ba7c-094862d432fa"],
+Cell[3210, 92, 585, 13, 23, "Print",ExpressionUUID->"0c18ac9e-32cd-476e-b0cd-c89df53ad485"],
+Cell[3798, 107, 334, 6, 23, "Print",ExpressionUUID->"57c783ab-0f45-4516-94b1-daa4a267e19c"],
+Cell[4135, 115, 313, 6, 23, "Print",ExpressionUUID->"91015b82-649d-4f36-8853-6583fbd18b58"],
+Cell[4451, 123, 468, 8, 60, "Print",ExpressionUUID->"bfc9cbd6-a5ec-42d7-9cab-a54b3d89a5c5"],
+Cell[4922, 133, 315, 6, 23, "Print",ExpressionUUID->"fd7d8606-912c-49da-b3c1-424a20a018d1"]
+}, Open  ]]
+}, Open  ]],
+Cell[5264, 143, 171, 3, 29, "Input",ExpressionUUID->"9c29270b-6c0a-4a7a-9b84-09218655b0cf"],
+Cell[5438, 148, 223, 4, 29, "Input",ExpressionUUID->"01bf6a80-7b71-4bb8-986f-0240aae2f702"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5698, 157, 102, 0, 66, "Section",ExpressionUUID->"60ed9573-3b79-4bde-91f9-394389447289"],
+Cell[5803, 159, 241, 4, 55, "Text",ExpressionUUID->"1741fe9c-b986-4d18-981a-4ff1fdfe6cab"],
+Cell[6047, 165, 355, 8, 29, "Input",ExpressionUUID->"eb7df344-4145-4892-b7ef-c73d253fd4b5"],
+Cell[6405, 175, 340, 8, 29, "Input",ExpressionUUID->"78a78365-bb12-48ca-be35-4c1cd15525f5"],
+Cell[6748, 185, 509, 12, 29, "Input",ExpressionUUID->"be005fdb-5afa-4e37-84b7-7e044451ef64"],
+Cell[7260, 199, 564, 14, 29, "Input",ExpressionUUID->"03d83d6a-987f-4d8b-aadd-74113ea8379e"],
+Cell[7827, 215, 563, 14, 29, "Input",ExpressionUUID->"0127f284-e83f-4595-95e7-2de64846b26e"],
+Cell[8393, 231, 355, 8, 29, "Input",ExpressionUUID->"a49ee8b6-ca54-4d35-be06-bc628ac2acd4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8785, 244, 98, 0, 66, "Section",ExpressionUUID->"fcf69eac-e9a3-4e0e-bb92-658a3d08fe4b"],
+Cell[8886, 246, 220, 3, 55, "Text",ExpressionUUID->"e31e88eb-0081-4ec0-a794-50c435aff277"],
+Cell[9109, 251, 897, 24, 53, "Input",ExpressionUUID->"ab60a286-b965-469e-8754-6b6e97e31fa0"],
+Cell[CellGroupData[{
+Cell[10031, 279, 617, 19, 49, "Input",ExpressionUUID->"ad474915-5f62-4021-8b75-c9e73c06a01f"],
+Cell[10651, 300, 2186, 65, 35, "Output",ExpressionUUID->"833c9156-c404-4589-ad90-36b58111fd85"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12886, 371, 95, 0, 66, "Section",ExpressionUUID->"62757b7d-96b5-4233-b587-dd313e01dfbe"],
+Cell[12984, 373, 231, 4, 55, "Text",ExpressionUUID->"b294ca9c-e994-42a5-bd99-0beea5fa70b0"],
+Cell[13218, 379, 738, 21, 49, "Input",ExpressionUUID->"c9b8a169-ea6a-4141-9024-04815edd5acb"],
+Cell[CellGroupData[{
+Cell[13981, 404, 457, 10, 70, "Input",ExpressionUUID->"986d039e-6186-4d26-b6ff-41814c5cfb70"],
+Cell[14441, 416, 2803, 94, 53, "Output",ExpressionUUID->"656ef1b5-eefb-416b-be65-54af40afabcc"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17293, 516, 182, 3, 66, "Section",ExpressionUUID->"f833426e-09cb-401a-86d1-225c16e00beb"],
+Cell[17478, 521, 479, 11, 29, "Input",ExpressionUUID->"fdbeab87-b07b-462e-8659-2d9c213e0000"],
+Cell[17960, 534, 559, 14, 29, "Input",ExpressionUUID->"d32bd28e-1ad6-4607-b79c-1ac8ef3debd4"],
+Cell[18522, 550, 411, 10, 29, "Input",ExpressionUUID->"cd8b71c7-5a52-4e4e-a729-81f77b39f3ce"],
+Cell[18936, 562, 514, 13, 29, "Input",ExpressionUUID->"e058e411-2934-4639-a1a6-6e4306e7d437"],
+Cell[19453, 577, 304, 4, 55, "Text",ExpressionUUID->"5ea94b57-4bd1-454a-9a93-e7e26a033890"],
+Cell[19760, 583, 1779, 48, 111, "Input",ExpressionUUID->"79ebde6a-7dc3-4485-a88a-ad00546dbcb7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[21576, 636, 166, 3, 66, "Section",ExpressionUUID->"7215d252-e7bc-40ac-8e1f-47eb48b3beec"],
+Cell[CellGroupData[{
+Cell[21767, 643, 1228, 35, 111, "Input",ExpressionUUID->"1f724058-98c5-4ad8-ba4b-a01c60ef58bc"],
+Cell[22998, 680, 17124, 535, 98, "Output",ExpressionUUID->"56025571-b655-45b1-8058-a7f004112927"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[40159, 1220, 1278, 37, 111, "Input",ExpressionUUID->"582e92a0-603e-4c25-bf7f-6ecf96df0892"],
+Cell[41440, 1259, 14368, 456, 98, "Output",ExpressionUUID->"f8929bea-a92f-4230-9694-23b746858697"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
